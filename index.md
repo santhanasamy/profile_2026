@@ -83,7 +83,7 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 
 - Built agent orchestration workflows primarily with LangChain/LangGraph (stateful graphs, human-in-the-loop checkpoints); built an MVP with CrewAI to evaluate role-based multi-agent crews
 - Architected 5 specialized AI agents for mobile development workflows: architecture planning, feature building, debugging, test generation, and codebase analysis
-- Built custom MCP servers using the MCP Python SDK and FastMCP with stdio and streamable HTTP transports, exposing structured tool schemas for AI-augmented development workflows
+- Built custom MCP servers using the MCP Python SDK and FastMCP with stdio and streamable HTTP transports, exposing structured tool schemas for AI-augmented development workflows; secured remote servers with OAuth 2.1 (JWT verification, scope-gated write tools)
 - Built RAG pipelines (document chunking, embeddings, semantic retrieval) to ground agent answers in project knowledge
 - Built agent evaluation pipelines with LangChain/LangSmith (datasets and evaluators) and used LangSmith tracing to observe and monitor agent runs
 - Applied prompt engineering best practices for structured output and context management, with prompt caching optimization
@@ -103,8 +103,14 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 
 #### Client: Williams-Sonoma — Staff Level Engineer (Contractor)
 
-*Multi-brand retail ecosystem • Platform modernization • Cross-platform strategy • AI-SDLC adoption (2025 – Present): Claude Code, Claude Agent SDK, Claude on Amazon Bedrock, MCP*
+*Multi-brand retail ecosystem • Agentic AI platform & OAuth-secured MCP • Platform modernization • AI-SDLC adoption (2025 – Present): Claude Code, Claude Agent SDK, Claude on Amazon Bedrock, MCP*
 
+- Designed multi-agent orchestration in LangGraph and the Claude Agent SDK (planner–executor with parallel subagents; supervisor/specialist flows with human-in-the-loop approval) for architecture spikes, feature planning, test generation, and crash triage. These run as internal production tooling for engineering; a vendor-support triage system is in pilot
+- Built the agent platform backend in Python (FastAPI, Pydantic, async) on AWS (Bedrock, ECS, S3, SQS, RDS Postgres, Redis): an agent gateway API (auth, rate limiting, SSE streaming, HITL resume), a LangGraph runtime with checkpointing, a RAG ingestion and query service (S3/SQS workers, Bedrock embeddings, hybrid search with reranking), and LangSmith evaluation gates in GitHub Actions
+- Built Python/FastMCP servers that give Claude agents access to codebase, CI/observability, and vendor-integration tools. They run over stdio for local IDE agents and over streamable HTTP as shared remote servers for the engineering and vendor-support teams
+- Secured the remote MCP servers with FastMCP OAuth. Each server acts as an OAuth 2.1 resource server: it checks every bearer JWT (JWKS signature, issuer, audience, expiry), publishes RFC 9728 protected-resource metadata so MCP clients discover the authorization server automatically, and uses `OAuthProxy` to connect the corporate identity provider to MCP clients through Dynamic Client Registration
+- Applied least privilege to MCP tools. Read tools are open to any authenticated user. Write tools require OAuth scopes via `require_scopes` (they're hidden from the tool list when the scope is missing) and a human approval before they run. Caller identity from `get_access_token()` is attached to every tool call for traceability
+- Integrated Claude through Amazon Bedrock and the Claude API using tool use, structured output, and prompt caching, with LangSmith tracing across agent runs
 - Built Claude Code plugin pipeline and internal catalog (automated PRs, CI validation, security checks, admin approval) used daily by the mobile engineering team
 - Built architecture spike agents (planner–executor, parallel context-isolated subagents via Claude Agent SDK) producing developer audits and shareable reference docs for cross-platform migration decisions
 - Built feature-decomposition workflows turning feature requests into reviewed plans and task breakdowns, with human approval before implementation
