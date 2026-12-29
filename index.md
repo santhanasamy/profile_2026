@@ -117,8 +117,15 @@ Staff Engineer and Applied AI Architect with 15+ years building large-scale mobi
 
 **Brownfield Mobile Migration**
 
-- Led brownfield React Native integration into the existing native apps, migrating features screen by screen without a rewrite while both stacks shipped side by side
-- Built New Architecture infrastructure (TurboModules, Fabric Views) for native-to-JS interop, sharing navigation, auth, and analytics between the native and React Native layers
+*React Native New Architecture • Native host integration • Incremental screen-by-screen migration*
+
+- Led brownfield React Native integration into the existing native Android and iOS apps, migrating features screen by screen without a rewrite while both stacks shipped side by side
+- Built the host framework that embeds React Native in the native apps: a shared `ReactHost` lifecycle, Activity/Fragment and UIViewController containers for RN screens, and feature-flagged entry points so each screen can roll back to native
+- Built TurboModules with Codegen-typed TypeScript specs (JSI, no legacy bridge) that expose native auth/session, secure storage, analytics, networking, and device APIs to JavaScript, so JS features reuse the native platform services instead of duplicating them
+- Built Fabric native components that wrap existing native UI (design-system views, media, maps) for use in React Native screens, keeping the look and behavior the same across both stacks
+- Unified navigation between native and RN screens with a shared deep-link/route registry and typed parameters passed in both directions
+- Packaged the RN bundle and dependencies as a versioned module (AAR / CocoaPods) built in CI, with Hermes and bundle-size checks, so native teams consume RN features like any other library
+- Defined migration guardrails: an architecture decision record for which features move to RN, startup and memory budgets for RN screens, and shared crash/performance monitoring across native and JS
 
 </div>
 
