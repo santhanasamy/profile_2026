@@ -5,9 +5,9 @@ title: Santhanasamy Arockiyasamy
 
 ## Professional Summary
 
-Staff Engineer and Applied AI Architect with 14+ years building large-scale mobile platforms for fintech, healthcare, and retail, now combining that platform depth with hands-on agentic AI engineering. Anthropic Certified — Claude Certified Architect - Professional (CCAR-P).
+Staff Engineer and Applied AI Architect with 15+ years building large-scale mobile platforms for fintech, healthcare, and retail, now combining that platform depth with hands-on agentic AI engineering. Anthropic Certified — Claude Certified Architect - Professional (CCAR-P).
 
-**Agentic AI:** Since 2025, hands-on building AI systems in Python — FastAPI services, LangGraph multi-agent orchestration with human-in-the-loop approvals, MCP servers (FastMCP), and hybrid-search RAG — on Claude via Amazon Bedrock with LangSmith evaluation gates in CI. This tooling runs in internal production for a Williams-Sonoma engineering team and is in pilot with the vendor-support team.
+**Agentic AI:** Designs and builds production agentic AI systems in Python — FastAPI services, LangGraph multi-agent orchestration with human-in-the-loop approvals, MCP servers (FastMCP), and hybrid-search RAG — on Claude via Amazon Bedrock with LangSmith evaluation gates in CI. This tooling runs in internal production for a Royal Caribbean Group engineering team and is in pilot with the vendor-support team.
 {: .meta}
 
 **Mobile:** Led engineering teams delivering apps with 10M-100M+ downloads across Capital One (50M+), Samsung (100M+), and Walgreens (10M+). Deep expertise in Kotlin/Compose, multi-module architecture, on-device AI/ML, and mobile security compliance (PCI-DSS, HIPAA, SOC 2). Designed and shipped the Fiserv Connect Pay SDK — a plugin-based white-label payment SDK with PCI-DSS Level 2 compliance that cut client integration from 6 weeks to 2 — with a track record of reducing crash rates by 85% and cutting app launch times by 44%.
@@ -72,20 +72,17 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 
 ## Professional Experience
 
-### Technical Architect <span class="role-dates"><span class="sr-only"> | </span>Nov 2017 – Present</span>
+### Principal Architect <span class="role-dates"><span class="sr-only"> | </span>Feb 2022 – Present</span>
 
-**Photon InfoTech Inc.** — Atlanta, GA
+**Cognizant** — Atlanta, GA
 {: .meta}
 
 **Gen-AI & Agentic Engineering**
 
-*Multi-Agent Orchestration • MCP Servers • RAG • Agent Evaluation & Observability*
+*Agent Frameworks • Specialized Dev Agents • Prompt Engineering*
 
-- Built agent orchestration workflows primarily with LangChain/LangGraph (stateful graphs, human-in-the-loop checkpoints); built an MVP with CrewAI to evaluate role-based multi-agent crews
+- Evaluated agent frameworks hands-on — LangChain/LangGraph as the primary stack, plus a CrewAI MVP to assess role-based multi-agent crews
 - Architected 5 specialized AI agents for mobile development workflows: architecture planning, feature building, debugging, test generation, and codebase analysis
-- Built custom MCP servers using the MCP Python SDK and FastMCP with stdio and streamable HTTP transports, exposing structured tool schemas for AI-augmented development workflows; secured remote servers with OAuth 2.1 (JWT verification, scope-gated write tools)
-- Built RAG pipelines (document chunking, embeddings, semantic retrieval) to ground agent answers in project knowledge
-- Built agent evaluation pipelines with LangChain/LangSmith (datasets and evaluators) and used LangSmith tracing to observe and monitor agent runs
 - Applied prompt engineering best practices for structured output and context management, with prompt caching optimization
 - Developed UIGen (personal project), an AI-powered React component generator using Claude API with Vercel AI SDK, tool use, and live Babel-compiled preview
 
@@ -101,9 +98,11 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 
 <div class="client" markdown="1">
 
-#### Client: Williams-Sonoma — Staff Level Engineer (Contractor)
+#### Client: Royal Caribbean Group — Principal Engineer
 
-*Multi-brand retail ecosystem • Agentic AI platform & OAuth-secured MCP • Platform modernization • AI-SDLC adoption (2025 – Present): Claude Code, Claude Agent SDK, Claude on Amazon Bedrock, MCP*
+*Cruise guest-experience apps • Agentic AI platform & OAuth-secured MCP • Brownfield mobile migration • AI-SDLC adoption: Claude Code, Claude Agent SDK, Claude on Amazon Bedrock, MCP*
+
+**Agentic AI Platform**
 
 - Designed multi-agent orchestration in LangGraph and the Claude Agent SDK (planner–executor with parallel subagents; supervisor/specialist flows with human-in-the-loop approval) for architecture spikes, feature planning, test generation, and crash triage. These run as internal production tooling for engineering; a vendor-support triage system is in pilot
 - Built the agent platform backend in Python (FastAPI, Pydantic, async) on AWS (Bedrock, ECS, S3, SQS, RDS Postgres, Redis): an agent gateway API (auth, rate limiting, SSE streaming, HITL resume), a LangGraph runtime with checkpointing, a RAG ingestion and query service (S3/SQS workers, Bedrock embeddings, hybrid search with reranking), and LangSmith evaluation gates in GitHub Actions
@@ -111,23 +110,21 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 - Secured the remote MCP servers with FastMCP OAuth. Each server acts as an OAuth 2.1 resource server: it checks every bearer JWT (JWKS signature, issuer, audience, expiry), publishes RFC 9728 protected-resource metadata so MCP clients discover the authorization server automatically, and uses `OAuthProxy` to connect the corporate identity provider to MCP clients through Dynamic Client Registration
 - Applied least privilege to MCP tools. Read tools are open to any authenticated user. Write tools require OAuth scopes via `require_scopes` (they're hidden from the tool list when the scope is missing) and a human approval before they run. Caller identity from `get_access_token()` is attached to every tool call for traceability
 - Integrated Claude through Amazon Bedrock and the Claude API using tool use, structured output, and prompt caching, with LangSmith tracing across agent runs
-- Built Claude Code plugin pipeline and internal catalog (automated PRs, CI validation, security checks, admin approval) used daily by the mobile engineering team
 - Built architecture spike agents (planner–executor, parallel context-isolated subagents via Claude Agent SDK) producing developer audits and shareable reference docs for cross-platform migration decisions
 - Built feature-decomposition workflows turning feature requests into reviewed plans and task breakdowns, with human approval before implementation
-- Co-built the AI starter kit (feature idea → scaffolded module CLI), owning packaging, build integration, and deployment into the multi-brand codebase
-- Rolled out AI-assisted code reviews, Compose UI test generation, and AI-powered crash triage; cut AI-assistant token usage by up to 50% and always-loaded agent context from 33% to 22%
+- Co-built the AI starter kit (feature idea → scaffolded module CLI), owning packaging, build integration, and deployment into the mobile codebase
 - Authored the team's Claude Code guidance, plugin authoring guides, and AI-SDLC best practices; published internal engineering blog posts on AI-augmented mobile development
-- Led the Jetpack Compose migration with clean architecture boundaries (domain, data, presentation) adopted as the reference implementation across mobile teams
-- Delivered brownfield React Native integration into the native Android app and built New Architecture infrastructure (TurboModules, Fabric Views) for native-to-JS interop
-- Architected multi-brand delivery from a single codebase — build flavors, shared modules, and variant-specific configuration on one deployable pipeline
-- Enforced performance budgets in CI (baseline profiles, Systrace, LeakCanary), achieving sub-second Compose render times and reducing OOM crashes across release variants
-- Drove native vs cross-platform research with data-backed recommendations that informed the multi-year mobile technology roadmap
+
+**Brownfield Mobile Migration**
+
+- Led brownfield React Native integration into the existing native apps, migrating features screen by screen without a rewrite while both stacks shipped side by side
+- Built New Architecture infrastructure (TurboModules, Fabric Views) for native-to-JS interop, sharing navigation, auth, and analytics between the native and React Native layers
 
 </div>
 
 <div class="client" markdown="1">
 
-#### Client: Capital One Banking — Staff Level Engineer (Contractor via Subvendor)
+#### Client: Capital One Banking — Staff Level Engineer
 
 *Flagship banking app • 50M+ users • Led cross-functional engineering team*
 
@@ -141,6 +138,28 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 - Drove crash rate down from 0.8% to 0.12% through stability analysis, ANR resolution, and automated regression testing (200+ journeys)
 - Led PCI-DSS compliance for payment card features; implemented certificate pinning, biometric auth, and encrypted storage
 - Increased test coverage from 45% to 95% with JUnit, Mockk, Espresso, and Compose UI testing
+
+</div>
+
+---
+
+### Technical Architect <span class="role-dates"><span class="sr-only"> | </span>Nov 2017 – Feb 2022</span>
+
+**Photon InfoTech Inc.** — Atlanta, GA
+{: .meta}
+
+<div class="client" markdown="1">
+
+#### Client: Williams-Sonoma — Staff Level Engineer (Contractor)
+
+*Multi-brand retail ecosystem • Platform modernization • Jetpack Compose migration • Developer productivity*
+
+- Led the Jetpack Compose migration with clean architecture boundaries (domain, data, presentation) adopted as the reference implementation across mobile teams
+- Architected multi-brand delivery from a single codebase — build flavors, shared modules, and variant-specific configuration on one deployable pipeline
+- Enforced performance budgets in CI (baseline profiles, Systrace, LeakCanary), achieving sub-second Compose render times and reducing OOM crashes across release variants
+- Drove native vs cross-platform research with data-backed recommendations that informed the multi-year mobile technology roadmap
+- Built an internal developer-tooling pipeline (automated PRs, CI validation, security checks, approval gates) used daily by the mobile engineering team
+- Introduced automated Compose UI test generation and crash-triage tooling that grouped and routed production crashes, shortening time to fix for release blockers
 
 </div>
 
@@ -286,6 +305,7 @@ Staff Engineer and Applied AI Architect with 14+ years building large-scale mobi
 
 ## Notable Projects
 
+- **Royal Caribbean Group** — Agentic AI platform, OAuth-secured MCP & brownfield mobile migration
 - **Williams-Sonoma** — Multi-brand retail, platform modernization & cross-platform strategy
 - **Capital One Banking** — Banking app, 50M+ downloads
 - **Samsung Galaxy Wearable** — Companion app, 100M+ downloads
